@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>ZİRVƏ Palace • Ultra Luxury Resort • Baku</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Swiper JS (premium sliders) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-velvet: #050608;
+            --gold-majestic: #d4af6a;
+            --gold-light: #f3e3b0;
+            --glass-border: rgba(212, 175, 106, 0.2);
+            --card-bg: rgba(12, 15, 20, 0.75);
+            --text-lux: #fbfaf6;
+            --text-dim: #b8aa8c;
+        }
+
+        body {
+            background-color: var(--bg-velvet);
+            color: var(--text-lux);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #1a170f; }
+        ::-webkit-scrollbar-thumb { background: var(--gold-majestic); border-radius: 10px; }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(3, 5, 8, 0.85);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(212, 175, 106, 0.3);
+            transition: 0.3s;
+        }
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 85px;
+        }
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        .logo span { color: var(--gold-majestic); font-weight: 800; }
+        .nav-links { display: flex; gap: 42px; list-style: none; }
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--gold-majestic); }
+        .btn-booking {
+            border: 1.5px solid var(--gold-majestic);
+            padding: 10px 28px;
+            border-radius: 40px;
+            background: transparent;
+            color: var(--gold-majestic);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-booking:hover {
+            background: var(--gold-majestic);
+            color: #050608;
+            box-shadow: 0 0 18px rgba(212, 175, 106, 0.5);
+        }
+        .mobile-menu { display: none; font-size: 1.8rem; cursor: pointer; }
+
+        /* Hero Section with Video Background */
+        .hero-video {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        .bg-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+        .overlay-dark {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.55);
+            z-index: -1;
+        }
+        .hero-content {
+            max-width: 900px;
+            padding: 20px;
+            z-index: 2;
+            animation: fadeUp 0.9s ease;
+        }
+        .hero-sub {
+            font-size: 0.9rem;
+            letter-spacing: 6px;
+            color: var(--gold-majestic);
+            text-transform: uppercase;
+        }
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 5.8rem);
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            margin: 20px 0;
+            line-height: 1.1;
+        }
+        .gold-text { color: var(--gold-majestic); }
+        .btn-lux {
+            background: linear-gradient(95deg, #d4af6a, #b48b3a);
+            border: none;
+            padding: 14px 40px;
+            border-radius: 60px;
+            font-weight: 700;
+            color: #010101;
+            display: inline-flex;
+            gap: 12px;
+            transition: transform 0.2s;
+        }
+
+        /* Tour Packages - sizin şəkildəki bütün məlumatlar */
+        .section {
+            padding: 100px 0;
+        }
+        .section-tag {
+            text-align: center;
+            color: var(--gold-majestic);
+            letter-spacing: 4px;
+            font-size: 0.8rem;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            font-family: 'Cormorant Garamond', serif;
+            margin: 12px 0 48px;
+        }
+        .tour-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 35px;
+        }
+        .tour-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            overflow: hidden;
+            transition: 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .tour-card:hover { transform: translateY(-12px); border-color: var(--gold-majestic); box-shadow: 0 30px 40px -20px rgba(0,0,0,0.6); }
+        .tour-img {
+            height: 210px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .tour-price-badge {
+            position: absolute;
+            bottom: 16px;
+            right: 20px;
+            background: #000000aa;
+            backdrop-filter: blur(8px);
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--gold-majestic);
+        }
+        .tour-info { padding: 24px; }
+        .tour-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 12px; display: flex; gap: 10px; align-items: center; }
+        .dest-badge {
+            display: inline-block;
+            background: rgba(212,175,106,0.15);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            margin: 4px 6px 0 0;
+        }
+        .accordion-detail {
+            margin-top: 16px;
+            border-top: 1px solid rgba(212,175,106,0.3);
+            padding-top: 12px;
+        }
+        .toggle-detail {
+            background: none;
+            border: none;
+            color: var(--gold-majestic);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .detail-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            font-size: 0.85rem;
+            color: #cfc6b0;
+        }
+        .detail-panel.show {
+            max-height: 300px;
+            margin-top: 12px;
+        }
+
+        /* Gallery Swiper */
+        .gallery-swiper {
+            margin-top: 40px;
+            border-radius: 40px;
+            overflow: hidden;
+        }
+        .swiper-slide img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 28px;
+        }
+
+        /* Footer Premium */
+        .footer-lux {
+            background: #030302;
+            padding: 60px 0 30px;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 40px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+        }
+        .footer-col h4 { color: var(--gold-majestic); margin-bottom: 20px; font-weight: 600; }
+        .footer-col p, .footer-col a { color: #b1a17a; text-decoration: none; font-size: 0.85rem; line-height: 1.8; display: block; }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 52px;
+            height: 52px;
+            background: #1f1b12;
+            border: 1px solid var(--gold-majestic);
+            border-radius: 30px;
+            color: var(--gold-majestic);
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.25s;
+        }
+        .scroll-top.visible { opacity: 1; visibility: visible; }
+
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px);} to {opacity:1; transform: translateY(0);}}
+        @media (max-width: 900px) {
+            .container { padding: 0 20px; }
+            .nav-links { display: none; }
+            .mobile-menu { display: block; }
+            .tour-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 550px) {
+            .hero-title { font-size: 2.4rem; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="container nav-inner">
+            <div class="logo">ZİRVƏ<span> Palace</span></div>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Əsas</a></li>
+                <li><a href="#tours">Turlar</a></li>
+                <li><a href="#rooms">Villalar</a></li>
+                <li><a href="#gallery">Qalereya</a></li>
+                <li><a href="#contact">Əlaqə</a></li>
+            </ul>
+            <a href="#booking" class="btn-booking">Rezervasiya <i class="fa-regular fa-calendar"></i></a>
+            <div class="mobile-menu"><i class="fa-solid fa-bars-staggered"></i></div>
+        </div>
+    </div>
+
+    <!-- Hero with video -->
+    <div class="hero-video">
+        <video autoplay muted loop playsinline class="bg-video">
+            <source src="https://videos.pexels.com/video-files/3707854/3707854-uhd_2560_1440_30fps.mp4" type="video/mp4">
+        </video>
+        <div class="overlay-dark"></div>
+        <div class="hero-content">
+            <div class="hero-sub"> — Xəzərin İncisi — </div>
+            <h1 class="hero-title">Zirvə Lüksünün <span class="gold-text">Yeni Dövrü</span></h1>
+            <p style="font-size: 1.1rem; max-width: 650px; margin: 0 auto 30px; opacity:0.9;">Sonsuz dəniz mənzərəsi, xüsusi villalar, 5 ulduzlu xidmət və unudulmaz turlar.</p>
+            <a href="#tours" class="btn-lux"><span>Turları Kəşf Et</span> <i class="fa-regular fa-compass"></i></a>
+        </div>
+    </div>
+
+    <!-- TURLAR BÖLMƏSİ: ŞƏKİLDƏKİ BÜTÜN MƏLUMATLAR DƏQİQ FORMATDA -->
+    <div class="section" id="tours">
+        <div class="container">
+            <div class="section-tag">✦ Eksklüziv Marşrutlar ✦</div>
+            <div class="section-title">İmza Tur Paketlərimiz</div>
+            <div class="tour-grid" id="tourGrid"></div>
+        </div>
+    </div>
+
+    <!-- Otaqlar / Villalar Bölməsi ultra-lux -->
+    <div class="section" id="rooms" style="background: radial-gradient(circle at 20% 30%, #0b0d12, #020202);">
+        <div class="container">
+            <div class="section-tag">✦ Xüsusi Yaşayış ✦</div>
+            <div class="section-title">İmperial Suitlər & Villalar</div>
+            <div class="tour-grid" id="roomsGrid"></div>
+        </div>
+    </div>
+
+    <!-- Qalereya Slider -->
+    <div class="section" id="gallery">
+        <div class="container">
+            <div class="section-tag">✦ Anların Fotosafari ✦</div>
+            <div class="section-title">Gözəlliyə Pəncərə</div>
+            <div class="swiper gallery-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&w=800" alt="lobby"></div>
+                    <div class="swiper-slide"><img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&w=800" alt="pool"></div>
+                    <div class="swiper-slide"><img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&w=800" alt="spa"></div>
+                    <div class="swiper-slide"><img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&w=800" alt="suite"></div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Luxury -->
+    <footer class="footer-lux" id="contact">
+        <div class="container footer-grid">
+            <div class="footer-col"><h4>ZİRVƏ Palace</h4><p>Nümunə küçəsi, Ev 123, Bakı, Azərbaycan</p><p><i class="fa-brands fa-instagram"></i> @zirvepalace</p><p><i class="fa-brands fa-whatsapp"></i> +994 55 123 45 67</p></div>
+            <div class="footer-col"><h4>Xidmətlər</h4><p>VIP Transfer</p><p>SPA & Hamam</p><p>Fərdi bələdçi</p><p>Helikopter turu</p></div>
+            <div class="footer-col"><h4>Korporativ</h4><p>Haqqımızda</p><p>Karyera</p><p>Loyallıq Proqramı</p></div>
+        </div>
+        <div class="container" style="text-align:center; margin-top:40px; font-size:0.7rem;">© 2026 ZİRVƏ Palace – Lüksün Ünvanı</div>
+    </footer>
+
+    <div class="scroll-top" id="scrollTopBtn"><i class="fas fa-arrow-up"></i></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // Turlar: tam dəqiq məlumatlar (qiymətlər AZN manat olaraq yenilənib)
+        const toursData = [
+            { price: 5.5, title: "Baku + Qobustan + Lahic", icon: "🏛️", destinations: ["Baku tour", "Abşeron/Qobustan", "İsmayilli Lahic", "Qax-Şəki", "Sitrus Lənkəran Lerik Astara"], note: "Tam günlük 5 region", imgBg: "https://images.pexels.com/photos/17867606/pexels-photo-17867606.jpeg?auto=compress&w=600", extra: "Bakı gəzintisi, qayaüstü rəsmlər, Lahic sənətkarlıq kəndi, Şəki xan sarayı, Lənkəran meşələri." },
+            { price: 6.5, title: "Abşeron Atəşgah & Cənub", icon: "🔥", destinations: ["Abşeron/Qobustan", "İsmayilli Lahic", "Qax-Şəki", "Sırtlıq Lənkəran", "Lerik Astara"], note: "Mistik od məbədləri", imgBg: "https://images.unsplash.com/photo-1582794764929-07ee9c52dda9?w=600", extra: "Yanar dağ, Qobustan muzeyi, Lahic daş küçələr, Şəki karvansarası, Lerik dağları." },
+            { price: 10, title: "Şahdağ & Xınalıq Zirvəsi", icon: "⛰️", destinations: ["Qəbələ", "Shahdağ turu", "Quba-Xınalıq"], note: "Ekstremal gözəllik", imgBg: "https://images.unsplash.com/photo-1572898557695-6b8ab6ef085c?w=600", extra: "Qəbələ teleferik, Şahdağ xizək kurortu, Xınalıq dağ kəndi — dəniz səviyyəsindən 2350m." },
+            { price: 12.5, title: "VIP Qax-Şəki & Lerik", icon: "👑", destinations: ["Qax-Şəki", "Sırtlıq Lənkəran", "Lerik Astara"], note: "Lüks nəqliyyat", imgBg: "https://images.unsplash.com/photo-1605648913988-aabf7fabecca?w=600", extra: "Fərdi bələdçi, Şəki karvansarayında yemək, Lənkəran limon bağları, Astara bazar turu." },
+            { price: 5, title: "Xəzər Çimərlik Turu", icon: "🏖️", destinations: ["Bilgəh", "Mərdəkan", "Dənizkənarı"], note: "Relaks", imgBg: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600", extra: "Çimərlik günəşi, gəmi turu, plaj xidməti." },
+            { price: 6.5, title: "Lahic + İsmayilli Ekspedisiyası", icon: "🏺", destinations: ["İsmayilli", "Lahic", "Qobustan"], note: "Əl işləri muzeyi", imgBg: "https://images.unsplash.com/photo-1600539908959-e1cb2b28d0ea?w=600", extra: "Misgərlik emalatxanası, dağ şəlalələri, etno kənd." },
+            { price: 10, title: "Quba-Xınalıq Macərası", icon: "🏔️", destinations: ["Quba", "Xınalıq", "Xızı"], note: "Tarix və təbiət", imgBg: "https://images.unsplash.com/photo-1586009787395-0b58b8b9b8e8?w=600", extra: "Xınalıqda qədim məbədlər, Quba meyvə bağları" },
+            { price: 5.5, title: "Sitrus Lənkəran & Lerik", icon: "🍊", destinations: ["Lənkəran", "Lerik", "Astara"], note: "Subtropik cənnət", imgBg: "https://images.unsplash.com/photo-1597331715465-688fedb9a2d9?w=600", extra: "Naringi bağları, Hirkan meşələri, Astara bazarları" }
+        ];
+
+        function buildTourCards() {
+            const grid = document.getElementById('tourGrid');
+            if(!grid) return;
+            grid.innerHTML = '';
+            toursData.forEach(t => {
+                const dests = t.destinations.map(d => `<span class="dest-badge">📍 ${d}</span>`).join('');
+                const card = document.createElement('div');
+                card.className = 'tour-card';
+                card.innerHTML = `
+                    <div class="tour-img" style="background-image: linear-gradient(0deg, #000000aa, #00000044), url('${t.imgBg}');">
+                        <div class="tour-price-badge">${t.price} AZN</div>
+                    </div>
+                    <div class="tour-info">
+                        <div class="tour-title">${t.icon} ${t.title}</div>
+                        <div style="margin: 8px 0;">${dests}</div>
+                        <p style="color:#bcaa84; font-size:0.8rem;">${t.note}</p>
+                        <div class="accordion-detail">
+                            <button class="toggle-detail"><i class="fa-regular fa-circle-question"></i> Ətraflı məlumat <i class="fas fa-chevron-down"></i></button>
+                            <div class="detail-panel"><i class="fa-regular fa-clock"></i> ${t.extra}<br><i class="fa-solid fa-headset"></i> Rezerv: 055 123 45 67</div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            attachAccordion();
+        }
+
+        function attachAccordion() {
+            document.querySelectorAll('.toggle-detail').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const panel = btn.nextElementSibling;
+                    panel.classList.toggle('show');
+                    const icon = btn.querySelector('.fa-chevron-down');
+                    if(panel.classList.contains('show')) icon.classList.replace('fa-chevron-down', 'fa-chevron-up');
+                    else icon.classList.replace('fa-chevron-up', 'fa-chevron-down');
+                });
+            });
+        }
+
+        // Lüks otaq kartları
+        const rooms = [
+            { name: "Dəniz Suite", price: 450, area: "85 m²", view: "Sonsuz Dəniz", img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600", features:"Jacuzzi & teras" },
+            { name: "Prezident Villa", price: 1250, area: "240 m²", view: "Şəxsi hovuz", img: "https://images.unsplash.com/photo-1591088398332-8a7791972843?w=600", features:"Şef xidməti" },
+            { name: "Sky Penthouse", price: 890, area: "130 m²", view: "Panoramik", img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600", features:"Helikopter meydançası" }
+        ];
+        function buildRooms() {
+            const container = document.getElementById('roomsGrid');
+            if(container){
+                rooms.forEach(r => {
+                    const div = document.createElement('div'); div.className = 'tour-card';
+                    div.innerHTML = `
+                        <div class="tour-img" style="background-image: linear-gradient(0deg, #000000aa, #00000044), url('${r.img}');">
+                            <div class="tour-price-badge">${r.price} AZN/gecə</div>
+                        </div>
+                        <div class="tour-info"><div class="tour-title"><i class="fa-regular fa-gem"></i> ${r.name}</div><div>${r.area} | ${r.view}</div><p style="margin-top: 8px;">${r.features}</p><button class="btn-booking" style="margin-top: 12px;">Dərhal bron et</button></div>
+                    `;
+                    container.appendChild(div);
+                });
+            }
+        }
+
+        // Swiper Gallery
+        new Swiper('.gallery-swiper', { loop: true, autoplay: { delay: 3000 }, pagination: { el: '.swiper-pagination', clickable: true }, slidesPerView: 1, spaceBetween: 20, breakpoints: { 768: { slidesPerView: 2 } } });
+
+        // Scroll top button
+        const scrollBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => { if(window.scrollY > 500) scrollBtn.classList.add('visible'); else scrollBtn.classList.remove('visible'); });
+        scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        buildTourCards();
+        buildRooms();
+    </script>
+</body>
+</html>
